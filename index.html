@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carta Antigua</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <clipPath id="burnShape" clipPathUnits="objectBoundingBox">
+      <path d="M 0.04,0.005 C 0.06,0.002 0.09,0.008 0.12,0.004 C 0.16,0 0.19,0.007 0.23,0.003 C 0.27,0 0.31,0.006 0.35,0.002 C 0.39,0 0.44,0.005 0.48,0.002 C 0.52,0 0.56,0.006 0.60,0.003 C 0.64,0 0.68,0.005 0.72,0.002 C 0.76,0 0.80,0.007 0.84,0.003 C 0.88,0 0.91,0.005 0.94,0.010 C 0.97,0.016 0.99,0.030 0.996,0.055 C 1.000,0.075 0.994,0.10 0.997,0.13 C 1.000,0.16 0.995,0.20 0.998,0.24 C 1.000,0.28 0.995,0.33 0.998,0.38 C 1.000,0.43 0.994,0.48 0.997,0.53 C 1.000,0.58 0.995,0.63 0.998,0.68 C 1.000,0.73 0.994,0.78 0.997,0.83 C 1.000,0.87 0.993,0.91 0.988,0.945 C 0.982,0.972 0.965,0.988 0.940,0.994 C 0.915,1.000 0.885,0.994 0.855,0.997 C 0.820,1.000 0.785,0.995 0.750,0.998 C 0.715,1.000 0.678,0.994 0.642,0.997 C 0.606,1.000 0.568,0.995 0.530,0.998 C 0.492,1.000 0.455,0.994 0.418,0.997 C 0.382,1.000 0.344,0.995 0.308,0.998 C 0.272,1.000 0.235,0.994 0.200,0.997 C 0.165,1.000 0.130,0.995 0.098,0.992 C 0.068,0.988 0.040,0.974 0.018,0.952 C 0.004,0.934 0.002,0.908 0.005,0.878 C 0.008,0.845 0.002,0.810 0.005,0.775 C 0.008,0.740 0.002,0.704 0.005,0.668 C 0.008,0.632 0.002,0.595 0.005,0.558 C 0.008,0.521 0.002,0.483 0.005,0.446 C 0.008,0.409 0.002,0.371 0.005,0.334 C 0.008,0.297 0.002,0.259 0.005,0.222 C 0.008,0.185 0.002,0.148 0.006,0.112 C 0.010,0.078 0.022,0.050 0.040,0.028 C 0.052,0.013 0.032,0.007 0.04,0.005 Z"/>
+    </clipPath>
+  </defs>
+</svg>
+
+<!-- SOBRE CERRADO -->
+<div class="sobre-wrap" id="sobreWrap">
+  <div class="sobre" id="sobre">
+    <div class="sobre-cuerpo">
+      <div class="sobre-triangulo-izq"></div>
+      <div class="sobre-triangulo-der"></div>
+      <div class="sobre-triangulo-abajo"></div>
+      <div class="sobre-linea-v"></div>
+    </div>
+    <div class="sobre-solapa" id="solapa"></div>
+    <button class="sello-btn" id="selloBtnSobre" title="Pulsa para abrir">
+      <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+        <path d="M32 8 C20 8 12 18 12 28 C12 40 22 50 32 56 C42 50 52 40 52 28 C52 18 44 8 32 8 Z" opacity="0.3"/>
+        <text x="32" y="38" text-anchor="middle" font-size="22" font-family="serif" fill="#f0c080">L</text>
+      </svg>
+      <img id="selloImg" src="" alt="Sello personalizado">
+    </button>
+  </div>
+  <p class="hint">— Presiona el sello para abrir —</p>
+</div>
+
+<!-- CARTA CON FLIP -->
+<div class="carta-escena" id="cartaEscena">
+  <div class="carta-flip" id="cartaFlip">
+
+    <!-- FRENTE -->
+    <div class="cara cara-frente">
+      <div class="pagina">
+        <div class="mancha" style="width:20px;height:12px;top:21%;right:7%;transform:rotate(16deg)"></div>
+        <div class="mancha" style="width:9px;height:9px;top:50%;left:5%;"></div>
+        <div class="mancha" style="width:6px;height:6px;top:37%;left:7%;"></div>
+        <div class="contenido">
+          <div class="arriba">
+            <h1 class="titulo">Paulette mia</h1>
+            <p class="fecha">A mi vida tu existencia iluminó, eres mi amor desde que eres mia, lo serás hasta que sea la tierra la que me abrace mientras duermo en vez de tus brazos</p>
+          </div>
+          <div class="sep">
+            <svg viewBox="0 0 340 14" xmlns="http://www.w3.org/2000/svg">
+              <line x1="0" y1="7" x2="130" y2="7" stroke="#7a5515" stroke-width="0.8"/>
+              <path d="M142,7 Q152,1 162,7 Q172,13 182,7 Q192,1 202,7" stroke="#7a5515" stroke-width="0.9" fill="none"/>
+              <line x1="212" y1="7" x2="340" y2="7" stroke="#7a5515" stroke-width="0.8"/>
+            </svg>
+          </div>
+          <div class="texto">
+            <p>Yo me ofrecí como el jardín en el que dejarias crecer tus bellas flores. Cuando te ofrecí eso, no esperaba que tu belleza arara mi piel, erizándola; que el viento de tu respiración me hiciera dejar de necesitar el oxígeno del mundo para solo necesitar el rocío de tu interior. Eres mi todo. Soy joven, entonces puedo ofrecerte mi pronta y vivaz existencia para que te apropies de ella.</p>
+            <p>No te compares con nada ni con nadie; eres lo más valioso que ha existido en mi vida. Sé que unas palabras así son difíciles de creer, pero si me regalas la oportunidad, te lo demostraré con acciones. Nunca tendrás que preocuparte porque la mujer de mis ojos no seas tú; nunca deberás preocuparte porque mis manos rocen otra piel, ni siquiera porque mis recuerdos extrañen viajar a un pasado antes de ti. Mi vida cambió desde tu llegada. La madurez de nuestra relación es diferente, y eso me hace querer construir un futuro contigo. Yo te elijo como mi otra mitad. Entonces, si tú me eliges, podremos estar completos. </p>
+          </div>
+          <div class="abajo">
+            <p>Ahora no soy nadie ni tengo nada, pero contigo a mi lado te juro que me esforzaré hasta darte el mundo entero, si te quedas conmigo mis logros serán dedicados a ti y las recompensas las disfrutaras, asi que recuerda estás flores con amor porque te las di cuando eran todo lo que me quedaban, aprecialas y tómalas como una muestra de que mi sentimiento por ti será demostrado con todo mi corazón.</p>
+            <div class="foto-seccion">
+              <div class="foto-marco">
+                <div class="foto-borde">
+                  <div class="foto-interior" id="interiorFrente">
+                    <img id="imgFrente" src="i1.jpg" alt="Retrato">
+                    <i class="ti ti-camera foto-icono" aria-hidden="true"></i>
+                    <span class="foto-texto">Foto principal</span>
+                  </div>
+                </div>
+                <p class="foto-pie">— Amor mio —</p>
+              </div>
+            </div>
+            <div class="firma-bloque">
+              <span class="firma">Tuyo, Rdorigo C.</span>
+            </div>
+          </div>
+        </div>
+        <div class="sello-dorso" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <!-- DORSO -->
+    <div class="cara cara-atras">
+      <div class="pagina pagina-back">
+        <div class="mancha" style="width:18px;height:10px;top:18%;right:8%;transform:rotate(-12deg)"></div>
+        <div class="mancha" style="width:8px;height:8px;top:60%;left:6%;"></div>
+        <div class="contenido">
+          <p class="dorso-titulo">Amantes</p>
+          <p class="dorso-sub">— Porque no empezamos con el pie derecho ni con el izquiero, empezamos clavandonos los dos por completo en los brazos del otro —</p>
+          <div class="fotos-grid">
+            <div class="foto-marco-chico">
+              <div class="foto-borde">
+                <div class="foto-interior" id="interiorD1">
+                  <img id="imgD1" src="i2.jpg" alt="">
+                  <i class="ti ti-photo foto-icono" aria-hidden="true"></i>
+                  <span class="foto-texto">Foto 1</span>
+                </div>
+              </div>
+              <p class="foto-pie">I</p>
+            </div>
+            <div class="foto-marco-chico">
+              <div class="foto-borde">
+                <div class="foto-interior" id="interiorD2">
+                  <img id="imgD2" src="i3.jpg" alt="">
+                  <i class="ti ti-photo foto-icono" aria-hidden="true"></i>
+                  <span class="foto-texto">Foto 2</span>
+                </div>
+              </div>
+              <p class="foto-pie">II</p>
+            </div>
+            <div class="foto-marco-chico">
+              <div class="foto-borde">
+                <div class="foto-interior" id="interiorD3">
+                  <img id="imgD3" src="i4.jpg" alt="">
+                  <i class="ti ti-photo foto-icono" aria-hidden="true"></i>
+                  <span class="foto-texto">Foto 3</span>
+                </div>
+              </div>
+              <p class="foto-pie">III</p>
+            </div>
+            <div class="foto-marco-chico">
+              <div class="foto-borde">
+                <div class="foto-interior" id="interiorD4">
+                  <img id="imgD4" src="i5.jpg" alt="">
+                  <i class="ti ti-photo foto-icono" aria-hidden="true"></i>
+                  <span class="foto-texto">Foto 4</span>
+                </div>
+              </div>
+              <p class="foto-pie">IV</p>
+            </div>
+          </div>
+        </div>
+        <div class="sello-dorso" aria-hidden="true">✉</div>
+      </div>
+    </div>
+
+  </div>
+
+  <button class="btn-voltear" id="btnVoltear">
+    <i class="ti ti-rotate-clockwise" aria-hidden="true"></i>
+    <span id="btnTexto">Voltear la carta</span>
+  </button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

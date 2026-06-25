@@ -1,0 +1,283 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #1c1408;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  font-family: 'IM Fell English', Georgia, serif;
+  perspective: 1400px;
+}
+
+.sobre-wrap {
+  width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  transition: opacity 0.5s, transform 0.5s;
+}
+.sobre-wrap.oculto { opacity: 0; pointer-events: none; transform: scale(0.92); }
+
+.sobre {
+  width: 420px;
+  height: 280px;
+  position: relative;
+  cursor: pointer;
+}
+
+.sobre-cuerpo {
+  position: absolute;
+  inset: 0;
+  background: #d4b87a;
+  border: 1.5px solid #9a6f28;
+  overflow: hidden;
+}
+
+.sobre-cuerpo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 5% 5%, rgba(100,65,10,0.25) 0%, transparent 100%),
+    radial-gradient(ellipse 60% 45% at 95% 95%, rgba(110,70,12,0.22) 0%, transparent 100%);
+}
+
+.sobre-linea-v {
+  position: absolute;
+  left: 50%; top: 0; bottom: 0;
+  width: 1px;
+  background: rgba(130,90,20,0.2);
+  transform: translateX(-50%);
+}
+
+.sobre-triangulo-abajo {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 0;
+  border-left: 210px solid transparent;
+  border-right: 210px solid transparent;
+  border-bottom: 160px solid #c9a85c;
+  filter: drop-shadow(0 -2px 4px rgba(0,0,0,0.12));
+}
+
+.sobre-triangulo-izq {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 0;
+  border-top: 140px solid transparent;
+  border-bottom: 140px solid transparent;
+  border-left: 170px solid #c2a050;
+  opacity: 0.7;
+}
+
+.sobre-triangulo-der {
+  position: absolute;
+  right: 0; top: 0; bottom: 0;
+  width: 0;
+  border-top: 140px solid transparent;
+  border-bottom: 140px solid transparent;
+  border-right: 170px solid #c2a050;
+  opacity: 0.7;
+}
+
+.sobre-solapa {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 0;
+  border-left: 210px solid transparent;
+  border-right: 210px solid transparent;
+  border-top: 148px solid #bfa04a;
+  transform-origin: top center;
+  transition: transform 0.7s cubic-bezier(0.4,0,0.2,1);
+  z-index: 10;
+  filter: drop-shadow(0 3px 6px rgba(0,0,0,0.2));
+}
+.sobre-solapa.abierta { transform: rotateX(180deg); }
+
+.sello-btn {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px; 
+  height: 60px;
+  border-radius: 50%;
+  background: #5a0505;
+  border: none;
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+  z-index: 20;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+  overflow: hidden;
+  padding: 0;
+}
+.sello-btn:hover { 
+  transform: translate(-50%, -50%) scale(1.08);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.55);
+}
+
+.sello-btn svg { 
+  width: 100%;
+  height: 100%;
+  fill: #f0c080; 
+  opacity: 0.9; 
+}
+
+.sello-btn img {
+  width: 140%;
+  height: 140%;
+  object-fit: cover;
+  display: none;
+  border-radius: 50%;
+}
+
+.sello-btn img.visible {
+  display: block;
+}
+
+.hint {
+  color: #8b6520;
+  font-style: italic;
+  font-size: 13.5px;
+  opacity: 0.75;
+  letter-spacing: 0.05em;
+}
+
+.carta-escena {
+  width: 100%;
+  max-width: 640px;
+  perspective: 1400px;
+  display: none;
+}
+.carta-escena.visible { display: block; }
+
+.carta-flip {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.4,0,0.2,1);
+}
+.carta-flip.volteada { transform: rotateY(180deg); }
+
+.cara { width: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.cara-atras { position: absolute; top: 0; left: 0; transform: rotateY(180deg); }
+
+.pagina {
+  width: 100%;
+  padding: 4rem 5rem 4.5rem;
+  font-family: 'IM Fell English', Georgia, serif;
+  color: #1a0c00;
+  background-color: #efe0b0;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='500'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='6' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.55 0 0 0 0 0.42 0 0 0 0 0.22 0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='500' height='500' filter='url(%23f)'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(0deg, transparent, transparent 30px, rgba(100,70,20,0.055) 31px);
+  clip-path: none;
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+}
+
+.pagina::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 5% 5%, rgba(110,75,15,0.30) 0%, transparent 100%),
+    radial-gradient(ellipse 50% 35% at 95% 4%, rgba(100,65,12,0.25) 0%, transparent 100%),
+    radial-gradient(ellipse 55% 38% at 92% 96%, rgba(115,80,18,0.28) 0%, transparent 100%),
+    radial-gradient(ellipse 48% 32% at 4% 95%, rgba(105,70,14,0.24) 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.pagina-back { background-color: #e8d49e; }
+
+.contenido { position: relative; z-index: 1; }
+
+.arriba { text-align: center; padding-bottom: 1.2rem; margin-bottom: 0.2rem; }
+.titulo {
+  font-family: 'UnifrakturMaguntia', cursive;
+  font-size: 2.8rem; font-weight: normal;
+  color: #1a0800; letter-spacing: 0.05em; line-height: 1.1;
+}
+.fecha { font-size: 12.5px; color: #5c3e12; font-style: italic; margin-top: 0.5rem; letter-spacing: 0.04em; }
+
+.sep { text-align: center; margin: 0.5rem 0 1.4rem; }
+.sep svg { width: 100%; max-width: 340px; opacity: 0.38; }
+
+.texto p {
+  font-size: 16px; line-height: 1.92; color: #180b00;
+  margin-bottom: 1rem; text-indent: 2.5em;
+  text-align: justify; font-style: italic;
+}
+
+.abajo { margin-top: 1.8rem; padding-top: 1rem; border-top: 1px solid rgba(130,90,30,0.28); }
+.abajo > p { font-size: 13.5px; color: #3a2508; font-style: italic; line-height: 1.75; text-align: justify; text-indent: 2.5em; }
+
+.foto-seccion { display: flex; justify-content: center; margin: 1.6rem 0 1.4rem; }
+.foto-marco { position: relative; width: 170px; cursor: pointer; }
+.foto-borde { border: 2px solid #8b6520; padding: 6px; background: #e0ca88; position: relative; }
+.foto-borde::before {
+  content: ''; position: absolute; inset: 3px;
+  border: 1px solid rgba(139,101,32,0.3); pointer-events: none; z-index: 2;
+}
+.foto-interior {
+  width: 100%; height: 160px; background: #cdb87e;
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 6px; overflow: hidden; position: relative;
+}
+.foto-interior img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; display: none;
+  filter: sepia(38%) contrast(0.92) brightness(0.97);
+}
+.foto-interior img.visible { display: block; }
+.foto-icono { font-size: 26px; color: #7a5515; opacity: 0.5; }
+.foto-texto { font-family: 'IM Fell English', serif; font-style: italic; font-size: 11.5px; color: #6b4a10; opacity: 0.7; text-align: center; line-height: 1.4; padding: 0 8px; }
+.foto-pie { text-align: center; font-family: 'IM Fell English', serif; font-style: italic; font-size: 11px; color: #7a5515; margin-top: 5px; opacity: 0.55; }
+
+.firma-bloque { display: flex; justify-content: flex-end; margin-top: 1.2rem; }
+.firma { font-family: 'UnifrakturMaguntia', cursive; font-size: 1.7rem; color: #1a0800; }
+
+.dorso-titulo { text-align: center; font-family: 'UnifrakturMaguntia', cursive; font-size: 1.8rem; color: #1a0800; margin-bottom: 0.3rem; }
+.dorso-sub { text-align: center; font-style: italic; font-size: 12.5px; color: #5c3e12; margin-bottom: 1.6rem; letter-spacing: 0.04em; }
+
+.fotos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem; }
+
+.foto-marco-chico { position: relative; cursor: pointer; }
+.foto-marco-chico .foto-borde { border: 2px solid #8b6520; padding: 8px; background: #e0ca88; }
+.foto-marco-chico .foto-interior { height: 180px; background: #cdb87e; }
+.foto-marco-chico .foto-icono { font-size: 28px; }
+.foto-marco-chico .foto-texto { font-size: 12px; }
+
+.mancha { position: absolute; border-radius: 50%; background: rgba(20,8,0,0.06); pointer-events: none; z-index: 1; }
+.sello-dorso {
+  position: absolute; bottom: 3.5rem; left: 4rem;
+  width: 52px; height: 52px; border-radius: 50%;
+  border: 1.5px solid #7a5010; opacity: 0.2;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; color: #6b4a0e;
+  transform: rotate(-13deg); z-index: 2; font-family: serif;
+}
+
+.btn-voltear {
+  display: flex; align-items: center; gap: 8px;
+  margin: 1rem auto 0;
+  background: transparent;
+  border: 1px solid rgba(200,160,80,0.4);
+  color: #c8a050;
+  font-family: 'IM Fell English', serif;
+  font-style: italic;
+  font-size: 13.5px;
+  padding: 7px 20px;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-voltear:hover { border-color: rgba(200,160,80,0.8); color: #e0b860; }
